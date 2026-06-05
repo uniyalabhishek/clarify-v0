@@ -1,0 +1,14 @@
+{
+  "name": "clarify-v0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check src/gemini-client.mjs && node --check src/gemini-paper-client.mjs && node --check src/openai-image-client.mjs && node --check src/paper-contract.mjs && node --check src/paper-source.mjs && node --check src/sheet-contract.mjs && node --check src/source-url.mjs && node --check src/youtube-url.mjs && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

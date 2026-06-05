@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clarify</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div class="mark" aria-hidden="true">C</div>
+          <span>Clarify</span>
+        </div>
+
+        <div class="intro">
+          <h1 id="app-title">Hard ideas to one page</h1>
+        </div>
+
+        <form id="generate-form" class="url-form">
+          <label for="source-url">YouTube or paper URL</label>
+          <div class="input-row">
+            <input
+              id="source-url"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="https://www.youtube.com/watch?v=... or https://arxiv.org/abs/..."
+              autocomplete="off"
+              required
+            >
+            <button id="generate-button" type="submit">Generate</button>
+          </div>
+        </form>
+
+        <div class="action-row">
+          <button id="demo-button" type="button" class="secondary-button">Demo</button>
+          <button id="print-button" type="button" class="secondary-button">Print</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div class="model-strip">
+          <span>Model</span>
+          <strong>gemini-3.5-flash</strong>
+        </div>
+      </section>
+
+      <article id="sheet" class="cheat-sheet" aria-label="Generated cheat sheet">
+        <header class="sheet-header">
+          <div>
+            <p id="sheet-label" class="source-label">Waiting for source</p>
+            <h2 id="sheet-title"></h2>
+            <p id="sheet-subtitle" class="sheet-subtitle"></p>
+          </div>
+          <a id="sheet-source" class="source-link" href="#" target="_blank" rel="noreferrer" hidden>
+            Source
+          </a>
+        </header>
+
+        <section class="takeaway-band">
+          <h3>Core takeaway</h3>
+          <p id="core-takeaway"></p>
+        </section>
+
+        <section id="paper-details" class="paper-details" hidden>
+          <div class="paper-detail">
+            <h3>Problem</h3>
+            <p id="paper-problem"></p>
+          </div>
+          <div class="paper-detail">
+            <h3>Method</h3>
+            <p id="paper-method"></p>
+          </div>
+          <div class="paper-detail">
+            <h3>Evidence</h3>
+            <p id="paper-evidence"></p>
+          </div>
+          <div class="paper-detail">
+            <h3>Caveat</h3>
+            <p id="paper-limitation"></p>
+          </div>
+        </section>
+
+        <section class="ideas-section">
+          <h3>Key ideas</h3>
+          <div id="ideas-grid" class="ideas-grid"></div>
+        </section>
+
+        <section class="lower-grid">
+          <div class="analogy-panel">
+            <h3>Analogy</h3>
+            <h4 id="analogy-title"></h4>
+            <p id="analogy-explanation"></p>
+          </div>
+
+          <div class="diagram-panel">
+            <h3 id="diagram-heading">Diagram</h3>
+            <div id="diagram" class="diagram"></div>
+          </div>
+        </section>
+
+        <section id="visual-anchor" class="visual-anchor-panel" hidden>
+          <div class="visual-anchor-header">
+            <h3>Visual metaphor</h3>
+            <span id="visual-anchor-status"></span>
+          </div>
+          <div id="visual-anchor-frame" class="visual-anchor-frame"></div>
+        </section>
+      </article>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
